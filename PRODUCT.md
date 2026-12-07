@@ -27,7 +27,7 @@ First-hand experience from students who just took a course, and short, clear, st
 ## Capabilities and Constraints
 
 - Content types: Course Guide (600–1200 words), Problem Spotlight (1–2 pages), Short Note (1–3 pages, PDF, LaTeX preferred), Guide (longer full-topic PDF).
-- Post metadata: title, type, course or topic tag, level (intro / intermediate / advanced), contributor display name and grade, date published, optional AI-use statement (no reviewer shown on posts).
+- Post metadata: title, type, course or topic tag, level (intro / intermediate / advanced), contributor display name and grade, date published, optional AI-use statement, optional in-progress status (no reviewer shown on posts).
 - Rules: one-editor review; no copyrighted scans; no answers to current graded work; contributors shown by first name plus grade or username only; AI use allowed for LaTeX help and checking, disclosed.
 - Analytics: Vercel Web Analytics (page views). Post and contributor counts computed from post files.
 - Open decisions: final name and tagline (keep "Math Mentors"), which courses get featured first, who reviews posts, team and faculty advisor names. Do not name the school on the site.
@@ -39,7 +39,7 @@ First-hand experience from students who just took a course, and short, clear, st
 
 ## Evidence on Hand
 
-- One published post: A Guide to Complex Numbers by Juho Lee (founder, Grade 10), content/posts/a-guide-to-complex-numbers.md.
+- Three published posts: A Guide to Complex Numbers (No. 001) and What Integration Actually Means (No. 004), both by Juho Lee (founder, Grade 10), and Vector Calculus (No. 003) by Hyunjoon, marked in progress. One file each in content/posts/.
 - Founder: Juho Lee (shown by full name). No testimonials, stats or other team names. Do not invent any.
 
 ## Product Principles

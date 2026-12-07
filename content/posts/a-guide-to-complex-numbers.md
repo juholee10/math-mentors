@@ -5,12 +5,13 @@ course: Complex Numbers
 level: intermediate
 contributor: Juho Lee
 grade: 10
-date: 2026-10-22
+date: 2026-12-04
+number: 1
 summary: Complex numbers from real and imaginary parts and the complex plane through the modulus, argument, polar form, De Moivre's Theorem and Euler's formula. Each section has worked examples, full derivations and problems with solutions.
 pdf: complex-numbers.pdf
 ---
 
-A 33-page guide that starts from the definition of $i$ and ends with Euler's formula, $e^{i\theta} = \cos\theta + i\sin\theta$.
+A 38-page guide that starts from the definition of $i$ and ends with Euler's formula, $e^{i\theta} = \cos\theta + i\sin\theta$.
 
 It assumes algebra (linear and quadratic equations, radicals, exponents), basic trigonometry and the unit circle. Polar coordinates help but are not required.
 

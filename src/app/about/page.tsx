@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who runs Math Mentors, how it started and what comes after the resource hub.",
+  description: "What Math Mentors is, how to send your own work, how to report a mistake and who runs it.",
 };
 
 export default function AboutPage() {
@@ -14,12 +14,34 @@ export default function AboutPage() {
     <div className={wrap}>
       <PageHead title="About Math Mentors">
         <p>
-          Math Mentors is a student-run volunteer group. Members write short math resources for other students, and an
-          editor checks each one before it is published here.
+          Math Mentors is a student-run volunteer group. We write math guides, notes and worked problems for other
+          students. Our mission is to give every student clear math resources for free. You do not need an account, and
+          an editor checks each post before it goes up.
         </p>
       </PageHead>
 
       <div className="max-w-[44rem] space-y-14">
+        <section aria-labelledby="sending">
+          <H2 id="sending">Sending your own work</H2>
+          <p className="mt-4 text-[1.02rem] leading-[1.7] text-muted">
+            Any student can send a guide, a note or a worked problem. Email it to{" "}
+            <TextLink href={`mailto:${site.contactEmail}`}>{site.contactEmail}</TextLink> with your first name or a
+            username and your grade. The <TextLink href="/contribute">Contribute</TextLink> page has the rules and the
+            full list of what to write in the email. The <TextLink href="/template">Template</TextLink> page has the
+            LaTeX template.
+          </p>
+        </section>
+
+        <section aria-labelledby="mistakes">
+          <H2 id="mistakes">Reporting a mistake</H2>
+          <p className="mt-4 text-[1.02rem] leading-[1.7] text-muted">
+            If you find a mistake in a post or a PDF, email{" "}
+            <TextLink href={`mailto:${site.contactEmail}?subject=Correction`}>{site.contactEmail}</TextLink>. Write the
+            title, the page number and what is wrong. Corrected versions are posted on this site. Use the same address
+            for any other question.
+          </p>
+        </section>
+
         <section aria-labelledby="history">
           <H2 id="history">How it started</H2>
           <div className="mt-4 space-y-4 text-[1.02rem] leading-[1.7] text-muted">
@@ -76,15 +98,6 @@ export default function AboutPage() {
               The editors and the faculty advisor will be listed here.
             </p>
           )}
-        </section>
-
-        <section aria-labelledby="contact">
-          <H2 id="contact">Contact</H2>
-          <p className="mt-4 text-[1.02rem] leading-[1.7] text-muted">
-            Email <TextLink href={`mailto:${site.contactEmail}`}>{site.contactEmail}</TextLink> with questions,
-            corrections or submissions. Submission details are on the <TextLink href="/contribute">Contribute</TextLink>{" "}
-            page.
-          </p>
         </section>
       </div>
     </div>

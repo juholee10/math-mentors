@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CatalogRows, SpineLabel } from "@/components/catalog";
+import { CatalogRows, InProgressTag, SpineLabel } from "@/components/catalog";
 import { ArrowUpRight, Download } from "@/components/icons";
 import { Action, Card, wrap } from "@/components/ui";
 import { site } from "@/data/site";
@@ -57,7 +57,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               <Link href={`/courses/${post.courseSlug}`} className="hover:text-ink hover:underline">
                 {post.course}
               </Link>{" "}
-              · {LEVELS[post.level].label}
+              · <span className="mr-1">{LEVELS[post.level].label}</span>{" "}
+              {post.inProgress && <InProgressTag />}
             </p>
             <p className="mt-1 text-[0.98rem] text-muted">
               {contributorLine(post)} ·{" "}
@@ -70,6 +71,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </header>
 
         <div className="card px-5 py-7 sm:px-10 sm:py-10">
+          {post.inProgress && (
+            <p className="mb-7 border-b border-ruling pb-5 text-[0.98rem] leading-[1.6] text-muted">
+              This {POST_TYPES[post.type].label.toLowerCase()} is in progress. Parts of it are missing or may change.
+            </p>
+          )}
           {post.html && <div className="prose-post" dangerouslySetInnerHTML={{ __html: post.html }} />}
 
           {post.pdf && (

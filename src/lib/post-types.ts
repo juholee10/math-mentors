@@ -34,7 +34,9 @@ export interface PostMeta {
   summary: string;
   /** Public URL of the PDF, e.g. "/pdfs/eigenvectors.pdf". */
   pdf: string | null;
-  /** Order of publication, starting at 1. */
+  /** True while the contributor is still writing it. Set with "status: in-progress". */
+  inProgress: boolean;
+  /** The number in the call number. Set with "number", or assigned in loadAll. */
   accession: number;
 }
 

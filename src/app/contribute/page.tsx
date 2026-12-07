@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Mail } from "@/components/icons";
-import { Action, Card, H2, PageHead, wrap } from "@/components/ui";
+import { Action, Card, H2, PageHead, TextLink, wrap } from "@/components/ui";
 import { site, submissionEmail, submissionMailto } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -58,6 +58,11 @@ export default function ContributePage() {
                 </tbody>
               </table>
             </div>
+            <p className="mt-5 max-w-[64ch] text-[0.98rem] leading-[1.6] text-muted">
+              If you write in LaTeX, use the Math Mentors template. The{" "}
+              <TextLink href="/template">Template and formatting</TextLink> page has the download and the formatting
+              guidelines. Send the PDF, main.tex and your image files.
+            </p>
           </section>
 
           <section aria-labelledby="rules">

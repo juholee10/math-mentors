@@ -1,0 +1,60 @@
+\documentclass{mathmentors}
+
+% ---- Cover page: fill these in ----
+\title{A Guide to Complex Numbers}
+\author{Your Name}
+\grade{Grade 10}
+\date{4 Dec 2026}
+\type{Guide}            % Guide, Course Guide, Problem Spotlight or Short Note
+\topic{Complex Numbers}
+\level{Intermediate}    % Beginner, Intermediate or Advanced
+\topiccode{COMPLEX}     % one short word in capitals
+\resourceno{001}
+\description{
+  A short guide that starts from the definition of $i$ and ends with
+  multiplying complex numbers.
+
+  It assumes basic algebra: expanding brackets and square roots.
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{What Is a Complex Number?}
+
+Some equations, like $x^2 = -1$, have no real solution. To solve them, we
+use a new number $i$.
+
+\begin{definition}[Complex number]\label{def:complex}
+A complex number is a number of the form $a + bi$, where $a$ and $b$ are
+real numbers and $i^2 = -1$.
+\end{definition}
+
+\begin{example}[Multiplying]
+Find $(2 + 3i)(1 - 4i)$. Use Definition~\ref{def:complex}.
+\begin{solution}
+Expand the brackets, then use $i^2 = -1$:
+\[
+(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2 = 14 - 5i.
+\]
+\end{solution}
+\end{example}
+
+\begin{note}
+The rule $\sqrt{a}\sqrt{b} = \sqrt{ab}$ only works when $a, b \ge 0$.
+\end{note}
+
+\subsection{Problems}
+\begin{problems}
+  \item Write in the form $a + bi$:
+  \begin{problems}
+    \item $(3 - i) + (2 + 5i)$
+    \item $(4 + i)(4 - i)$
+  \end{problems}
+  \item Find all complex numbers $z$ with $z^2 = -9$.
+\end{problems}
+
+% The template adds the "About Math Mentors" page here. Do not write your own.
+\end{document}

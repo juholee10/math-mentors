@@ -15,6 +15,11 @@ level: intermediate
 contributor: Minji
 grade: 12
 date: 2026-11-20
+# The number on the PDF cover (\resourceno), without zeros. Optional. If it is
+# left out, the site assigns the next number.
+# number: 12
+# Only for a post that is not finished. Delete the line when it is.
+# status: in-progress
 # What the contributor said about AI use, or "None". Optional.
 ai: None
 # One or two sentences shown in lists and search results.

@@ -54,12 +54,14 @@ export function Action({
   children,
   variant = "solid",
   download,
+  newTab,
   className = "",
 }: {
   href: string;
   children: ReactNode;
   variant?: "solid" | "plain";
   download?: boolean;
+  newTab?: boolean;
   className?: string;
 }) {
   const classes = `inline-flex min-h-11 items-center gap-2.5 rounded-[3px] px-4 font-display text-[0.95rem] font-semibold transition-colors ${
@@ -67,9 +69,9 @@ export function Action({
       ? "bg-ink text-card hover:bg-[#2c3650]"
       : "border border-ink/30 bg-card text-ink hover:border-ink"
   } ${className}`;
-  if (/^(https?:|mailto:)/.test(href) || /\.pdf$/.test(href)) {
+  if (/^(https?:|mailto:)/.test(href) || /\.(pdf|zip|html)$/.test(href)) {
     return (
-      <a href={href} className={classes} download={download}>
+      <a href={href} className={classes} download={download} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
       </a>
     );

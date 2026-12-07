@@ -69,7 +69,8 @@ function readDate(data: Record<string, unknown>, file: string) {
   fail(file, `"date" must look like 2026-11-20.`);
 }
 
-type Parsed = Omit<PostMeta, "accession"> & { body: string };
+type Parsed = Omit<PostMeta, "accession"> & { number: number | null; body: string };
+type Loaded = PostMeta & { body: string };
 
 function parseFile(file: string): Parsed {
   const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf8");
@@ -91,6 +92,15 @@ function parseFile(file: string): Parsed {
     fail(file, `"pdf" is ${pdfName}, but public/pdfs/${pdfName} does not exist.`);
   }
 
+  const status = readString(data, "status", file, false);
+  if (status && status !== "in-progress") fail(file, `"status" must be in-progress, or left out for a finished post.`);
+
+  const numberText = readString(data, "number", file, false);
+  const number = numberText ? Number(numberText) : null;
+  if (number !== null && (!Number.isInteger(number) || number < 1)) {
+    fail(file, `"number" must be a whole number, starting at 1.`);
+  }
+
   const course = readString(data, "course", file);
   const body = content.trim();
   if (!body && !pdfName) fail(file, "the post needs a body, a PDF, or both.");
@@ -109,11 +119,13 @@ function parseFile(file: string): Parsed {
     ai: readString(data, "ai", file, false),
     summary: readString(data, "summary", file),
     pdf: pdfName ? `/pdfs/${pdfName}` : null,
+    inProgress: status === "in-progress",
+    number,
     body,
   };
 }
 
-let cache: (Parsed & { accession: number })[] | null = null;
+let cache: Loaded[] | null = null;
 
 function loadAll() {
   if (cache && process.env.NODE_ENV === "production") return cache;
@@ -121,14 +133,24 @@ function loadAll() {
     ? fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md") && !f.startsWith("_"))
     : [];
   const parsed = files.map(parseFile);
-  // Accession numbers follow publication order, oldest first.
+  const taken = new Map<number, string>();
+  for (const p of parsed) {
+    if (p.number === null) continue;
+    const other = taken.get(p.number);
+    if (other) fail(`${p.slug}.md`, `"number" ${p.number} is already used by ${other}.md.`);
+    taken.set(p.number, p.slug);
+  }
+  // Posts without a number continue from the highest one, oldest first.
+  let next = Math.max(0, ...taken.keys()) + 1;
   parsed.sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug));
-  cache = parsed.map((p, i) => ({ ...p, accession: i + 1 }));
+  cache = parsed
+    .map(({ number, ...p }) => ({ ...p, accession: number ?? next++ }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.accession - b.accession);
   return cache;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-function toMeta({ body: _body, ...meta }: Parsed & { accession: number }): PostMeta {
+function toMeta({ body: _body, ...meta }: Loaded): PostMeta {
   return meta;
 }
 

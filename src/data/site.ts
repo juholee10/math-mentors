@@ -12,6 +12,7 @@ export const site = {
     { label: "Resources", href: "/resources" },
     { label: "Courses", href: "/courses" },
     { label: "Contribute", href: "/contribute" },
+    { label: "Template", href: "/template" },
     { label: "About", href: "/about" },
   ],
 

@@ -36,7 +36,7 @@ export default function ResourceBrowser({ posts, courses }: { posts: PostMeta[];
       if (course && p.courseSlug !== course) return false;
       if (level && p.level !== level) return false;
       if (!words.length) return true;
-      const text = `${p.title} ${p.summary} ${p.course} ${p.contributor} ${POST_TYPES[p.type].label}`.toLowerCase();
+      const text = `${p.title} ${p.summary} ${p.course} ${p.contributor} ${POST_TYPES[p.type].label}${p.inProgress ? " in progress" : ""}`.toLowerCase();
       return words.every((w) => text.includes(w));
     });
   }, [posts, type, course, level, q]);

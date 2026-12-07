@@ -26,6 +26,15 @@ export function SpineLabel({ post, className = "" }: { post: PostMeta; className
   );
 }
 
+/** Marks a post whose contributor is still writing it. */
+export function InProgressTag() {
+  return (
+    <span className="typed inline-block rounded-[2px] border border-rule px-1 py-px text-[0.72rem] leading-[1.4] whitespace-nowrap text-ink">
+      In progress
+    </span>
+  );
+}
+
 /** One catalog row. The call number sits in the left column on wide screens. */
 function Row({ post }: { post: PostMeta }) {
   const parts = callNumberParts(post);
@@ -51,10 +60,13 @@ function Row({ post }: { post: PostMeta }) {
           </Link>
         </h3>
         <p className="mt-1 font-display text-[0.86rem] text-muted">
-          {POST_TYPES[post.type].label} · {post.course} · {LEVELS[post.level].label}
+          <span className="mr-1">
+            {POST_TYPES[post.type].label} · {post.course} · {LEVELS[post.level].label}
+          </span>{" "}
           {post.pdf && (
-            <span className="typed ml-2 rounded-[2px] border border-ink/25 px-1 py-px text-[0.72rem] text-ink">PDF</span>
-          )}
+            <span className="typed mr-1 inline-block leading-[1.4] rounded-[2px] border border-ink/25 px-1 py-px text-[0.72rem] text-ink">PDF</span>
+          )}{" "}
+          {post.inProgress && <InProgressTag />}
         </p>
         <p className="mt-1.5 max-w-[62ch] text-[0.98rem] leading-[1.55] text-ink/85">{post.summary}</p>
         <p className="mt-1.5 text-[0.88rem] text-faint">
