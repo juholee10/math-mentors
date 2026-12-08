@@ -5,6 +5,7 @@ export const site = {
   name: "Math Mentors",
   url: "https://math-mentors.org",
   contactEmail: "contact@math-mentors.org",
+  latexGuide: "https://remarkable-lime-a85.notion.site/Math-Mentors-LaTeX-Guide-3b2eb515ce588027a9d6e7f4b9038992",
   description:
     "Short math resources written by high school students: course guides, worked problems and notes. An editor checks every post before it goes up.",
 
@@ -75,27 +76,9 @@ export const site = {
   // Shown on About. Fill in names when they are decided; empty names are hidden.
   team: [
     { role: "Founder", name: "Juho Lee" },
+    { role: "Contributor", name: "Hyunjoon Lee" },
     { role: "Editor", name: "" },
     { role: "Faculty advisor", name: "" },
-  ],
-
-  // Shown on About. The order matters: each stage builds on the one before.
-  stages: [
-    {
-      name: "Resource hub",
-      status: "Now",
-      text: "Course Guides, Problem Spotlights, Short Notes and Guides, each checked by one editor.",
-    },
-    {
-      name: "Longer expository pieces",
-      status: "Later",
-      text: "The strongest spotlights and notes are expanded into 3 to 5 page pieces with full proofs.",
-    },
-    {
-      name: "Student math journal",
-      status: "Later",
-      text: "Those pieces are collected into Volume 1 of a student math journal.",
-    },
   ],
 };
 

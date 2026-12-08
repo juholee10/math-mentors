@@ -18,7 +18,7 @@ A course gets its own page at `/courses/<course>` as soon as one post uses it. T
 
 ## LaTeX template
 
-The template that contributors download from `/template` is in `template/math-mentors-template/`. Its class file adds the "About Math Mentors" page at the end of every PDF, so change that text in `mathmentors.cls` and keep it in line with `src/app/about/page.tsx`. The code samples on `/template` are in `template/examples/`. After changing either folder, run `npm run template` to rebuild the zip, the images and the Overleaf page in `public/template/`, then commit the result. This needs TeX Live and Ghostscript.
+The template that contributors download from `/template` is in `template/math-mentors-template/`. Its class file adds the "About Math Mentors" page at the end of every PDF, so change that text in `mathmentors.cls`. The code samples on `/template` are in `template/examples/`. After changing either folder, run `npm run template` to rebuild the zip, the images and the Overleaf page in `public/template/`, then commit the result. This needs TeX Live and Ghostscript.
 
 Contributors are asked to change only `main.tex`. Before publishing, copy their `main.tex` and images into a fresh copy of `template/math-mentors-template/`, fill in `\resourceno` and compile it there with `latexmk -xelatex main.tex`.
 
@@ -29,4 +29,4 @@ npm install
 npm run dev
 ```
 
-Site text that is not part of a post (rules, content types, team, plans) is in `src/data/site.ts`. Page views are counted with Vercel Web Analytics.
+Site text that is not part of a post (rules, content types, team, the LaTeX guide link) is in `src/data/site.ts`. Page views are counted with Vercel Web Analytics.

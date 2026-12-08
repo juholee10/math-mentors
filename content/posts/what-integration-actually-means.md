@@ -6,7 +6,7 @@ level: intermediate
 contributor: Juho Lee
 grade: 10
 date: 2026-12-04
-number: 4
+number: 3
 summary: What dx and dy mean, the definite integral as a limit of Riemann sums, proofs of both parts of the Fundamental Theorem of Calculus, and why u-substitution changes the limits. Ends with a problem set and full solutions.
 pdf: what-integration-actually-means.pdf
 ---

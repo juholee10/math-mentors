@@ -1,7 +1,7 @@
 ---
 title: A Guide to Complex Numbers
 type: guide
-course: Complex Numbers
+course: Precalculus
 level: intermediate
 contributor: Juho Lee
 grade: 10

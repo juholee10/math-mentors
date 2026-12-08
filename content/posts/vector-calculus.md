@@ -1,11 +1,11 @@
 ---
 title: Vector Calculus
 type: guide
-course: Vector Calculus
+course: Calculus
 level: advanced
 contributor: Hyunjoon
 date: 2026-12-04
-number: 3
+number: 2
 status: in-progress
 summary: The gradient, divergence, curl and Laplacian, line and surface integrals, and the theorems of Green, Stokes and Gauss.
 pdf: vector-calculus.pdf

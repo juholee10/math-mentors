@@ -58,11 +58,22 @@ export default function ContributePage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-5 max-w-[64ch] text-[0.98rem] leading-[1.6] text-muted">
-              If you write in LaTeX, use the Math Mentors template. The{" "}
-              <TextLink href="/template">Template and formatting</TextLink> page has the download and the formatting
-              guidelines. Send the PDF, main.tex and your image files.
-            </p>
+          </section>
+
+          <section aria-labelledby="latex">
+            <H2 id="latex">Writing in LaTeX</H2>
+            <div className="mt-4 max-w-[64ch] space-y-4 text-[0.98rem] leading-[1.6] text-muted">
+              <p>
+                LaTeX is a system for typesetting math. If you have not used it before, start with our{" "}
+                <TextLink href={site.latexGuide}>guide to learning LaTeX</TextLink> (on Notion). It covers setting up
+                Overleaf, a 30-minute tutorial, drawing figures with TikZ and using AI for LaTeX commands.
+              </p>
+              <p>
+                Then write your post in the Math Mentors template. The{" "}
+                <TextLink href="/template">Template and formatting</TextLink> page has the download and the formatting
+                guidelines. Send the PDF, main.tex and your image files.
+              </p>
+            </div>
           </section>
 
           <section aria-labelledby="rules">
