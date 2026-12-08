@@ -3,7 +3,7 @@ title: Vector Calculus
 type: guide
 course: Calculus
 level: advanced
-contributor: Hyunjoon
+contributor: Hyunjoon Lee
 date: 2026-12-04
 number: 2
 status: in-progress

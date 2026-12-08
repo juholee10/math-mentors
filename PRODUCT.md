@@ -39,7 +39,7 @@ First-hand experience from students who just took a course, and short, clear, st
 
 ## Evidence on Hand
 
-- Three published posts: A Guide to Complex Numbers (No. 001) and What Integration Actually Means (No. 003), both by Juho Lee (founder, Grade 10), and Vector Calculus (No. 002) by Hyunjoon, marked in progress. One file each in content/posts/.
+- Three published posts: A Guide to Complex Numbers (No. 001) and What Integration Actually Means (No. 003), both by Juho Lee (founder, Grade 10), and Vector Calculus (No. 002) by Hyunjoon Lee, marked in progress. One file each in content/posts/.
 - Founder: Juho Lee (shown by full name). No testimonials, stats or other team names. Do not invent any.
 
 ## Product Principles
